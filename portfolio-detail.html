@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Portfolio | MAK Creatives</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { overflow-x: hidden; background: #050505; }
+        .detail-header {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 40px 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #111;
+            aspect-ratio: 4/3;
+            transition: 0.5s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--purple);
+            box-shadow: 0 15px 40px rgba(115, 33, 228, 0.2);
+        }
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .back-home {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-home:hover {
+            background: var(--purple);
+            transform: translateX(-5px);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 100px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="three-canvas" style="position:fixed; top:0; left:0; z-index:-1; opacity: 0.4;"></canvas>
+    
+    <a href="index.html#work" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back to Services
+    </a>
+
+    <div class="container">
+        <header class="detail-header reveal-up">
+            <span class="section-badge" id="serviceBadge">Portfolio Category</span>
+            <h1 id="serviceTitle" class="creative-work-title">Service <span class="gradient-text">Name</span></h1>
+            <p id="serviceDesc" class="portfolio-subtitle">Exploring our premium creative solutions for this industry.</p>
+        </header>
+
+        <div id="galleryGrid" class="gallery-grid">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        const portfolioData = {
+            wordpress: {
+                title: "WordPress Development",
+                badge: "Web Solutions",
+                desc: "High-performance, custom-built WordPress websites using Elementor and clean code.",
+                items: [
+                    { type: 'image', src: 'assets/porfolio/Dream-Canada-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/aks-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/VI-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/TDC-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/MS-FASHION-web-mockupp.png' },
+                    { type: 'image', src: 'assets/porfolio/seashore-web-mockup.png' },
+                    { type: 'image', src: 'assets/porfolio/DEsigning-Warrioe-Web-Mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/ERT-WEB-MOCKUP.jpg' }
+                ]
+            },
+            branding: {
+                title: "Branding & Logo",
+                badge: "Identity Design",
+                desc: "Crafting memorable visual identities that resonate with your target audience.",
+                items: [
+                    { type: 'image', src: 'assets/porfolio/AKS-branding.jpg' },
+                    { type: 'image', src: 'assets/porfolio/ASHUR_BOMB LOGO-01.jpg' },
+                    { type: 'image', src: 'assets/porfolio/Achilles_R3born logo-01.jpg' },
+                    { type: 'image', src: 'assets/porfolio/Logo-Mockup-ethanol.jpg' },
+                    { type: 'image', src: 'assets/porfolio/seashore-logo-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/CAT LOGO-01.jpg' },
+                    { type: 'image', src: 'assets/porfolio/Achilles_R3born logo-02.jpg' },
+                    { type: 'image', src: 'assets/porfolio/NoLag LOGO-01.jpg' }
+                ]
+            },
+            social: {
+                title: "Social Media Marketing",
+                badge: "Digital Growth",
+                desc: "Creative content and strategic management for maximum social engagement.",
+                items: [
+                    { type: 'image', src: 'assets/porfolio/GYM-post-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/AKS-post-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/post-mockup-1.jpg' },
+                    { type: 'image', src: 'assets/porfolio/foodghar-post-mockup-1.jpg' },
+                    { type: 'image', src: 'assets/porfolio/ethanol-post-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/postt-01.jpg' },
+                    { type: 'image', src: 'assets/porfolio/postt-02.jpg' },
+                    { type: 'image', src: 'assets/porfolio/amz-post-mockup.png' }
+                ]
+            },
+            video: {
+                title: "Video Editing",
+                badge: "Motion Graphics",
+                desc: "Professional video editing and cinematic motion graphics for brands.",
+                items: [
+                    { type: 'video', src: 'assets/porfolio/REEL INSTA ETHANOL FINAL.mp4' },
+                    { type: 'video', src: 'assets/porfolio/Webwiz logo animated video1.mp4' },
+                    { type: 'video', src: 'assets/porfolio/muftar web app.mp4' },
+                    { type: 'video', src: 'assets/porfolio/fb video.mp4' },
+                    { type: 'video', src: 'assets/porfolio/aks logo intro.mp4' },
+                    { type: 'video', src: 'assets/porfolio/logo.mp4' }
+                ]
+            },
+            landing: {
+                title: "Landing Pages",
+                badge: "Conversion Design",
+                desc: "Custom high-converting landing pages designed to turn visitors into customers.",
+                items: [
+                    { type: 'image', src: 'assets/porfolio/VI-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/Ummah Web 20230201.jpg' },
+                    { type: 'image', src: 'assets/porfolio/Dream-Canada-web-mockup.jpg' },
+                    { type: 'image', src: 'assets/porfolio/seashore-web-mockup.png' }
+                ]
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceKey = urlParams.get('service');
+        const data = portfolioData[serviceKey];
+
+        if (data) {
+            document.getElementById('serviceTitle').innerHTML = `${data.title.split(' ')[0]} <span class="gradient-text">${data.title.split(' ').slice(1).join(' ')}</span>`;
+            document.getElementById('serviceBadge').textContent = data.badge;
+            document.getElementById('serviceDesc').textContent = data.desc;
+            document.title = `${data.title} | MAK Creatives`;
+
+            const grid = document.getElementById('galleryGrid');
+            data.items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                if (item.type === 'video') {
+                    div.innerHTML = `<video src="${item.src}" autoplay loop muted playsinline></video>`;
+                } else {
+                    div.innerHTML = `<img src="${item.src}" alt="Portfolio Item">`;
+                }
+                grid.appendChild(div);
+            });
+        } else {
+            document.getElementById('galleryGrid').innerHTML = '<div class="empty-state"><h3>Service category not found.</h3><a href="index.html">Return Home</a></div>';
+        }
+
+        // Simple Background Particles (copy of main.js style)
+        const canvas = document.getElementById('three-canvas');
+        if (canvas) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.position.z = 5;
+
+            const particles = new THREE.Points(
+                new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(2000 * 3).map(() => (Math.random() - 0.5) * 15), 3)),
+                new THREE.PointsMaterial({ size: 0.02, color: 0x7321e4, transparent: true, opacity: 0.5 })
+            );
+            scene.add(particles);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.rotation.y += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>

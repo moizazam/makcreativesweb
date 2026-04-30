@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Creatives | WordPress Developer & Graphic Designer</title>
+    <meta name="description"
+        content="Moiz Azam Khan — Creative WordPress Developer & Graphic Designer based in Qatar. Specializing in stunning websites, bold branding, and digital experiences.">
+    <meta property="og:title" content="MAK Creatives — Smart Digital Solutions">
+    <meta property="og:description"
+        content="Premium WordPress Development, Branding & Graphic Design by Moiz Azam Khan.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Three.js Canvas (fixed background) -->
+    <canvas id="three-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+
+    <!-- Custom Cursor -->
+    <div class="cursor-outer"></div>
+    <div class="cursor-inner"></div>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- AI Chat Bot -->
+    <div class="chat-bot" id="chatBot">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="status"></div>
+                <div style="font-weight:600; font-size:0.9rem;">MAK AI Assistant</div>
+            </div>
+            <div class="chat-messages">
+                <div class="msg bot">Hello! I'm the MAK AI assistant. How can I help you today?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type a message...">
+                <button style="background:none; border:none; color:var(--purple); cursor:pointer;"><i
+                        class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chat-icon" id="chatIcon">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-text">MAK CREATIVES</span>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#home" class="logo">
+                <img src="assets/mak logo (1).png" alt="MAK CREATIVES" style="height: 45px; width: auto;">
+            </a>
+
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#work">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <a href="https://wa.me/+97451318205" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                    Hire Me <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <div class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+
+
+        </div>
+    </nav>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- ═══════════ HERO ═══════════ -->
+            <section id="home" class="hero">
+                <div class="hero-glow-container">
+                    <div class="hero-glow"></div>
+                </div>
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <div class="badge">
+                            <span>Qatar-Based</span> Creative Studio
+                        </div>
+                        <h1>Smart Digital Solutions<br><span class="gradient-text">Designed to Impress</span>.</h1>
+                        <p>I'm Moiz Azam Khan — a creative WordPress Developer &amp; Graphic Designer who turns ideas
+                            into digital experiences. From stunning websites to bold brand identities.</p>
+                        <div class="hero-btns">
+                            <a href="#work" class="btn btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
+                            <a href="mailto:letstalk@makcreatives.qa" class="btn btn-secondary">Let's Talk</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <div class="stat-num" data-count="4" data-suffix="+">0+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-num" data-count="250" data-suffix="+">0+</div>
+                                <div class="stat-label">Projects Done</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-num" data-count="95" data-suffix="%">0%</div>
+                                <div class="stat-label">Client Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SERVICES (BENTO) ═══════════ -->
+            <section id="services" class="section-padding section-glow" style="position:relative;z-index:10;">
+
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">Expertise</span>
+                        <h2>My Special Services<br><span class="gradient-text">For Your Business</span></h2>
+                    </div>
+                    <div class="bento-grid">
+
+                        <!-- Large Card -->
+                        <div class="bento-item item-large reveal-up">
+
+                            <div class="bento-bg"
+                                style="background-image: url('assets/porfolio/web\ mockups\ \(6\).png');"></div>
+                            <span class="bento-number">01</span>
+                            <div class="service-icon"><i class="fab fa-wordpress"></i></div>
+                            <h3>WordPress Development</h3>
+                            <p>Custom WordPress websites using Elementor and premium themes. Plugin integration,
+                                responsive layouts, and SEO optimization. Clean code practices and performance-focused
+                                design that drives real results for your business.</p>
+
+                            <div style="margin-top:2rem; display:flex; gap:0.7rem; flex-wrap:wrap;">
+                                <span
+                                    style="font-size:0.75rem; padding:0.3rem 0.9rem; border:1px solid var(--glass-border-lit); border-radius:100px; color:var(--purple);">Elementor</span>
+                                <span
+                                    style="font-size:0.75rem; padding:0.3rem 0.9rem; border:1px solid var(--glass-border); border-radius:100px; color:var(--muted);">WooCommerce</span>
+                                <span
+                                    style="font-size:0.75rem; padding:0.3rem 0.9rem; border:1px solid var(--glass-border); border-radius:100px; color:var(--muted);">SEO</span>
+                            </div>
+                        </div>
+
+                        <!-- Medium -->
+                        <div class="bento-item item-medium reveal-up">
+
+                            <div class="bento-bg"
+                                style="background-image: url('assets/porfolio/SHAMROCK-LLC-mockup1@3x.jpg');">
+                            </div>
+                            <span class="bento-number">02</span>
+                            <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+                            <h3>Branding &amp; Logo</h3>
+                            <p>Building cohesive visual identities across all platforms. Style guides, color palettes,
+                                typography &amp; brand assets that leave a lasting impression.</p>
+
+                        </div>
+
+                        <!-- Small -->
+                        <div class="bento-item item-small reveal-up">
+
+                            <div class="bento-bg" style="background-image: url('assets/porfolio/webwiz-1.png');">
+                            </div>
+                            <span class="bento-number">03</span>
+                            <div class="service-icon"><i class="fas fa-share-nodes"></i></div>
+                            <h3>Social Media</h3>
+                            <p>Engaging, on-brand content &amp; calendar management.</p>
+
+                        </div>
+
+                        <!-- Medium -->
+                        <div class="bento-item item-medium reveal-up">
+
+                            <div class="bento-bg"
+                                style="background-image: url('assets/porfolio/thumbnail-insta-brand-guildline.png');">
+                            </div>
+                            <span class="bento-number">04</span>
+                            <div class="service-icon"><i class="fas fa-video"></i></div>
+                            <h3>Video Editing</h3>
+                            <p>Eye-catching edits for reels &amp; promos using After Effects. Motion graphics, smooth
+                                transitions &amp; sound syncing.</p>
+
+                        </div>
+
+                        <!-- Small -->
+                        <div class="bento-item item-small reveal-up">
+
+                            <div class="bento-bg" style="background-image: url('assets/porfolio/VI-web-pages.jpg');">
+                            </div>
+                            <span class="bento-number">05</span>
+                            <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                            <h3>Landing Pages</h3>
+                            <p>High-converting pages designed in Figma &amp; Elementor.</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SKILLS ═══════════ -->
+            <section id="skills" class="section-padding section-glow" style="position:relative;z-index:10;">
+
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">Proficiency</span>
+                        <h2>Tools &amp; <span class="gradient-text">Technologies</span></h2>
+                        <p
+                            style="color:var(--muted); margin-top:1rem; font-size:0.95rem; max-width:520px; margin-left:auto; margin-right:auto; line-height:1.8;">
+                            Industry-standard platforms I use to deliver high-quality, result-driven solutions every
+                            time.</p>
+                    </div>
+                    <div class="skills-grid">
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-01.png" alt="WordPress">
+                            <span class="skill-name">WordPress</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-02.png" alt="Elementor">
+                            <span class="skill-name">Elementor</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-03.png" alt="Illustrator">
+                            <span class="skill-name">Illustrator</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-04.png" alt="Photoshop">
+                            <span class="skill-name">Photoshop</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-05.png" alt="Premiere Pro">
+                            <span class="skill-name">Premiere Pro</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-06.png" alt="After Effects">
+                            <span class="skill-name">After Effects</span>
+                        </div>
+                        <div class="skill-card reveal-up">
+                            <img src="assets/software icons-08.png" alt="Figma">
+                            <span class="skill-name">Figma</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </section>
+
+            <!-- ═══════════ SERVICES PORTFOLIO (CINEMATIC SLIDER) ═══════════ -->
+            <section id="work" class="section-padding section-glow"
+                style="position:relative;z-index:10; overflow: hidden;">
+                <div class="container">
+                    <div class="portfolio-header reveal-up">
+                        <span class="section-badge">Featured Work</span>
+                        <h2 class="creative-work-title">Services <span class="gradient-text">Portfolio</span></h2>
+                        <p class="portfolio-subtitle">Explore our specialized solutions across diverse digital
+                            landscapes. Click on any category to view the full gallery.</p>
+                    </div>
+
+                    <div class="portfolio-slider-container">
+                        <div class="portfolio-track">
+                            <!-- Items -->
+                            <div class="portfolio-slide" data-index="0"
+                                onclick="window.location.href='portfolio-detail.html?service=wordpress'">
+                                <div class="slide-inner">
+                                    <img src="assets/porfolio/Dream-Canada-web-mockup.jpg" alt="WordPress">
+                                    <div class="slide-info">
+                                        <h3>WordPress Development</h3>
+                                        <p>UI/UX &amp; Custom Themes</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portfolio-slide" data-index="1"
+                                onclick="window.location.href='portfolio-detail.html?service=branding'">
+                                <div class="slide-inner">
+                                    <img src="assets/porfolio/tbh logo.jpg" alt="Branding">
+                                    <div class="slide-info">
+                                        <h3>Branding &amp; Logo</h3>
+                                        <p>Visual Identity Design</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portfolio-slide" data-index="2"
+                                onclick="window.location.href='portfolio-detail.html?service=social'">
+                                <div class="slide-inner">
+                                    <img src="assets/porfolio/amz-post-mockup.png" alt="Social Media">
+                                    <div class="slide-info">
+                                        <h3>Social Media</h3>
+                                        <p>SMM &amp; Post Design</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portfolio-slide" data-index="3"
+                                onclick="window.location.href='portfolio-detail.html?service=video'">
+                                <div class="slide-inner">
+                                    <video src="assets/porfolio/muftar web app-1.mp4" autoplay loop muted
+                                        playsinline></video>
+                                    <div class="slide-info">
+                                        <h3>Video Editing</h3>
+                                        <p>Motion Graphics &amp; Reels</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="portfolio-slide" data-index="4"
+                                onclick="window.location.href='portfolio-detail.html?service=landing'">
+                                <div class="slide-inner">
+                                    <img src="assets/porfolio/aks-web-mockup2.jpg" alt="Landing Pages">
+                                    <div class="slide-info">
+                                        <h3>Landing Pages</h3>
+                                        <p>High-Converting Sales Pages</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="portfolio-nav">
+                            <button id="pfolioPrev" class="nav-arrow"><i class="fas fa-chevron-left"></i></button>
+                            <button id="pfolioNext" class="nav-arrow"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ═══════════ RESUME / EXPERIENCE ═══════════ -->
+            <section id="resume" class="section-padding section-glow" style="position:relative;z-index:10;">
+                <div class="container">
+                    <div class="resume-wrapper">
+                        <div class="resume-header reveal-up">
+                            <span class="section-badge">My Resume</span>
+                            <h2 style="font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 0;">Real <span
+                                    class="gradient-text">Problem Solutions</span> Experience</h2>
+                        </div>
+
+                        <div class="resume-timeline">
+                            <!-- 1 -->
+                            <div class="resume-item left reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">DEC 2025 - PRESENT</div>
+                                    <h3>Graphic Designer</h3>
+                                    <p class="company">Masterminds Institute · Full-time</p>
+                                    <p class="location">Doha, Qatar · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 2 -->
+                            <div class="resume-item right reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">OCT 2025 - DEC 2025</div>
+                                    <h3>Graphic Designer Production</h3>
+                                    <p class="company">Hexa Tech · Contract</p>
+                                    <p class="location">Doha, Qatar · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 3 -->
+                            <div class="resume-item left reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">JAN 2024 - OCT 2025</div>
+                                    <h3>Digital Designer & WordPress Developer</h3>
+                                    <p class="company">Wenex Ventures · Full-time</p>
+                                    <p class="location">Doha, Qatar · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 4 -->
+                            <div class="resume-item right reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">JUN 2025 - AUG 2025</div>
+                                    <h3>Signage Designer</h3>
+                                    <p class="company">ELAN URBAN · Freelance</p>
+                                    <p class="location">Doha, Qatar · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 5 -->
+                            <div class="resume-item left reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">AUG 2022 - DEC 2023</div>
+                                    <h3>WordPress Developer</h3>
+                                    <p class="company">Mujadidia Inc. · Part-time</p>
+                                    <p class="location">United States · Remote</p>
+                                </div>
+                            </div>
+                            <!-- 6 -->
+                            <div class="resume-item right reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">DEC 2021 - DEC 2023</div>
+                                    <h3>Designer and WordPress Developer</h3>
+                                    <p class="company">Grand Digitals Pvt Ltd · Full-time</p>
+                                    <p class="location">Karachi, Pakistan · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 7 -->
+                            <div class="resume-item left reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">JUN 2020 - DEC 2021</div>
+                                    <h3>Web Designer</h3>
+                                    <p class="company">PAGE FZ LLC · Full-time</p>
+                                    <p class="location">Karachi, Pakistan · On-site</p>
+                                </div>
+                            </div>
+                            <!-- 8 -->
+                            <div class="resume-item right reveal-up">
+                                <div class="resume-dot"></div>
+                                <div class="resume-card-inner">
+                                    <div class="resume-date">APR 2018 - DEC 2018</div>
+                                    <h3>Web Designer</h3>
+                                    <p class="company">ORM Systems</p>
+                                    <p class="location">Karachi, Pakistan · On-site</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ═══════════ CLIENTS (LOGO TICKER) ═══════════ -->
+            <section class="clients-section">
+                <div class="container">
+                    <div class="section-header" style="margin-bottom: 3rem;">
+                        <span class="section-badge">Trusted By</span>
+                    </div>
+                    <div class="logo-ticker">
+                        <div class="ticker-track">
+                            <!-- Logos (twice for infinite loop) -->
+                            <div class="logo-item"><img src="assets/clients-01.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-02.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-03.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-04.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-05.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-06.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/seashore-white-logo.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/wv-logo-white.webp" alt="Client"></div>
+
+                            <!-- Duplicate for seamless loop -->
+                            <div class="logo-item"><img src="assets/clients-01.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-02.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-03.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-04.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-05.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/clients-06.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/seashore-white-logo.webp" alt="Client"></div>
+                            <div class="logo-item"><img src="assets/wv-logo-white.webp" alt="Client"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ TESTIMONIALS ═══════════ -->
+
+
+            <section class="testimonials section-padding section-glow" style="position:relative;z-index:10;">
+
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">Reviews</span>
+                        <h2>250+ Global Clients <span class="gradient-text">Trust MAK</span></h2>
+                    </div>
+                    <div class="testimonials-slider">
+
+                        <div class="testimonial-item reveal-up">
+                            <p>From concept to execution, the team demonstrated creativity, professionalism, and
+                                attention to detail. They truly understood my vision and delivered a brand identity that
+                                stands out in the market.</p>
+                            <div class="client-meta">
+                                <strong>M. Waleed</strong>
+                                <span>Business Owner</span>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-item reveal-up">
+                            <p>A huge shoutout to Moiz Azam Khan for his incredible leadership and creative direction.
+                                From our logo to website design — everything was crafted with creativity and
+                                professionalism.</p>
+                            <div class="client-meta">
+                                <strong>Muhammad Ejaz</strong>
+                                <span>Entrepreneur</span>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-item reveal-up">
+                            <p>I'm extremely satisfied with the services. A cohesive, modern website and intuitive app
+                                that align perfectly with my brand identity. Their attention to detail made the entire
+                                process seamless.</p>
+                            <div class="client-meta">
+                                <strong>David</strong>
+                                <span>Tech Founder</span>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-item reveal-up">
+                            <p>Big thanks for helping bring Infiniti Growth Consultants to life with an amazing logo,
+                                website, and full branding. Your dedication and creative input made all the difference.
+                                Highly recommended!</p>
+                            <div class="client-meta">
+                                <strong>Asim Qureshi</strong>
+                                <span>Infiniti Growth Consultants</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Mobile Carousel Navigation -->
+                    <div class="carousel-nav">
+                        <button id="prevReview" aria-label="Previous Review"><i
+                                class="fas fa-chevron-left"></i></button>
+                        <button id="nextReview" aria-label="Next Review"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ═══════════ CTA BANNER ═══════════ -->
+            <section id="contact" class="cta-banner" style="position:relative;z-index:10;">
+                <div class="container">
+                    <div class="cta-content">
+                        <div class="section-badge" style="margin-bottom:1.5rem;">Have an idea?</div>
+                        <h2>Let's Build Something <span class="gradient-text">Amazing Together</span></h2>
+                        <p style="color:var(--muted); margin: 1.5rem auto 3rem; max-width:500px; line-height:1.8;">
+                            Whether it's a stunning website, a brand identity, or custom visuals — I'm here to help you
+                            stand out.</p>
+                        <div
+                            style="display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem;">
+                            <a href="mailto:letstalk@makcreatives.qa" class="btn btn-primary">
+                                <i class="fas fa-envelope"></i> Send an Email
+                            </a>
+                            <a href="https://wa.me/+97451318205" target="_blank" rel="noopener"
+                                class="btn btn-secondary">
+                                <i class="fab fa-whatsapp"></i> WhatsApp Me
+                            </a>
+                        </div>
+                        <!-- ═══════════ NEW GLASS FOOTER ═══════════ -->
+                        <footer class="footer">
+                            <div class="container">
+                                <div class="footer-glass-box">
+                                    <div class="footer-top-row">
+                                        <div class="footer-brand">
+                                            <img src="assets/mak logo (2).png" alt="MAK CREATIVES" class="footer-logo">
+                                            <p>Defining the future of digital presence through craft and code. Based in
+                                                Qatar, serving the world.</p>
+                                        </div>
+                                        <div class="footer-cta-box">
+                                            <h3>Let's start a project?</h3>
+                                            <a href="mailto:letstalk@makcreatives.qa"
+                                                class="footer-email">letstalk@makcreatives.qa</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="footer-links-grid">
+                                        <div class="link-group">
+                                            <h5>Navigation</h5>
+                                            <a href="#home">Home</a>
+                                            <a href="#services">Services</a>
+                                            <a href="#work">Portfolio</a>
+                                            <a href="#contact">Contact</a>
+                                        </div>
+                                        <div class="link-group">
+                                            <h5>Services</h5>
+                                            <a href="#services">Web Design</a>
+                                            <a href="#services">Branding</a>
+                                            <a href="#services">App Design</a>
+                                            <a href="#services">Visuals</a>
+                                        </div>
+                                        <div class="link-group">
+                                            <h5>Social</h5>
+                                            <div class="footer-social">
+                                                <a href="https://www.instagram.com/makcreatives__"><i
+                                                        class="fab fa-instagram"></i></a>
+                                                <a href="https://www.facebook.com/makcreativesofficial/"><i
+                                                        class="fab fa-facebook-f"></i></a>
+                                                <a href="https://www.linkedin.com/company/makk-creatives/"><i
+                                                        class="fab fa-linkedin-in"></i></a>
+                                                <a href="https://www.behance.net/moixazam"><i
+                                                        class="fab fa-behance"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="footer-bottom-row">
+                                        <p>&copy; 2026 MAK Creatives. All Rights Reserved.</p>
+                                        <!-- <div class="legal">
+                                            <a href="#">Privacy</a>
+                                            <a href="#">Terms</a>
+                                        </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+
+                    </div>
+    </main>
+
+    <!-- ═══════════ SCRIPTS ═══════════ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+
+    <script src="main.js"></script>
+</body>
+
+</html>
